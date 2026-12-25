@@ -1,5 +1,8 @@
 from bisect import bisect_left
 
+def bisect(hi, b_list) :
+    return bisect_left(b_list, hi)
+
 t = int(input())
 
 for _ in range(t) :
@@ -8,9 +11,6 @@ for _ in range(t) :
     A = list(map(int, input().split()))
     B = sorted(list(map(int, input().split())))
     answer = 0
-
-    def bisect(hi, b_list) :
-        return bisect_left(b_list, hi)
 
     for a in A :
         answer += bisect(a, B)
